@@ -818,14 +818,14 @@ input,textarea,select{font-size:16px}
 <header class="chat-head">
 <span class="avatar chat-photo"><img src="muhammad-roman.jpg" alt="Muhammad Roman"><i class="online-dot"></i></span>
 <div class="grow"><div class="t">Roman Assistant</div>
-<div class="s"><span class="dot"></span> Online — instant answers about Muhammad's work</div></div>
+<div class="s"><span class="dot"></span> Online — ask about Muhammad's work</div></div>
 <button type="button" class="icon-btn" id="chat-close" aria-label="Close chatbot"><svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#lucide-x"/></svg></button>
 </header>
 <div class="chat-body" id="chat-body">
 <div class="msg bot">Hello! I am Roman Assistant. Ask me anything about Muhammad Roman's projects, skills, or hiring — in English.</div>
 <div class="quick" id="chat-quick"><button type="button" data-q="Who is Muhammad Roman?">Who is Muhammad Roman?</button><button type="button" data-q="Show his projects">Show his projects</button><button type="button" data-q="How can I hire him?">How can I hire him?</button><button type="button" data-q="What is Halal Guard?">What is Halal Guard?</button></div>
 </div>
-<div class="chat-note">The live Muse AI assistant runs in the Muse Space version — here you get instant portfolio answers.</div>
+<div class="chat-note">Powered by Kilo Gateway free AI models.</div>
 <form class="chat-form" id="chat-form">
 <label class="sr-only" for="chat-input">Message Roman Assistant</label>
 <input id="chat-input" maxlength="2000" placeholder="Ask about Muhammad's work…" autocomplete="off">
@@ -902,7 +902,8 @@ d.textContent=text;if(role==="bot"){var b=document.createElement("button");b.typ
 function send(q){q=q.trim();if(!q)return;addMsg("user",q);
 var t=document.createElement("div");t.className="typing";t.setAttribute("aria-label","Assistant is typing");
 t.innerHTML="<i></i><i></i><i></i>";body.appendChild(t);body.scrollTop=body.scrollHeight;
-setTimeout(function(){t.remove();addMsg("bot",answer(q))},650)}
+var sys="You are Roman Assistant, the portfolio assistant for Engr Muhammad Roman, AI Engineer and Flutter Developer from Peshawar, Pakistan. Answer in English only, briefly and helpfully, about his projects (Halal Guard on Google Play, Docs Builder, GitHub Repo Finder, YouTube Transcript Emotions, Data Prediction Agent, LinkedIn MCP, Smart Energy, World News Channel, Task Manager, Taar Clone), skills (Agentic AI, LangGraph, RAG, Flutter/Dart, FastAPI, PostgreSQL, Docker), services (AI chatbot/RAG, agentic automation, Flutter apps, web apps, computer vision, backend/APIs), education (MS CS in progress and BS Computer Software Engineering 2022-2026, City University of Science and Information Technology, Peshawar), and hiring (remote worldwide, on-site Peshawar, Gulf relocation with employer-sponsored visa; WhatsApp +92 337 0333600, email romankhan7475@gmail.com). Never invent facts. If unsure, say so and share his contact.";
+fetch("https://ai-gateway.kilo.ai/api/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"kilo-auto/free",messages:[{role:"system",content:sys},{role:"user",content:q}],max_tokens:500})}).then(function(r){return r.json()}).then(function(j){t.remove();var txt=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;addMsg("bot",txt?txt.trim():answer(q))}).catch(function(){t.remove();addMsg("bot",answer(q))})}
 function setOpen(v){open=v;panel.classList.toggle("open",v);
 fab.setAttribute("aria-label",v?"Close Roman Assistant":"Ask Roman Assistant");
 if(v){if(!greeted){greeted=true;speak("Hello! I am Roman Assistant. Ask me anything about Muhammad Roman's projects, skills, or hiring.")}setTimeout(function(){input.focus()},80)}}
