@@ -942,11 +942,13 @@ btn.onclick=async()=>{
   hands.onResults(r=>{
    if(!on||!r.multiHandLandmarks||!r.multiHandLandmarks.length){lastY=null;return}
    const lm=r.multiHandLandmarks[0];const y=lm[9].y;
-   // Hand flip: fingers up = scroll up, fingers down = scroll down
-   const flip=lm[12].y-lm[0].y;const nowF=Date.now();
-   if(nowF-cool>600){
-     if(flip<-0.18){window.scrollBy({top:-900,behavior:'smooth'});hint.textContent='✋⬆️ Hand UP — Scrolling UP';cool=nowF}
-     else if(flip>0.18){window.scrollBy({top:900,behavior:'smooth'});hint.textContent='✋⬇️ Hand DOWN — Scrolling DOWN';cool=nowF}
+   // Hand open = up, hand close (fist) = down
+   const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+   const openScore=(dist(lm[8],lm[0])+dist(lm[12],lm[0])+dist(lm[16],lm[0])+dist(lm[20],lm[0]))/4;
+   const nowF=Date.now();
+   if(nowF-cool>700){
+     if(openScore>0.42){window.scrollBy({top:-900,behavior:'smooth'});hint.textContent='🖐️ Hand OPEN — Scrolling UP';cool=nowF}
+     else if(openScore<0.28){window.scrollBy({top:900,behavior:'smooth'});hint.textContent='✊ Hand CLOSE — Scrolling DOWN';cool=nowF}
    }
    const now=Date.now();
    if(lastY!==null&&now-cool>90){
