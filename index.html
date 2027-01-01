@@ -904,7 +904,7 @@ var voiceOn=true,greeted=false;
 function speak(text){if(!voiceOn||!("speechSynthesis" in window))return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);var vs=speechSynthesis.getVoices();var male=vs.filter(function(v){return /male|david|daniel|adam|george|ryan|christopher/i.test(v.name)});u.voice=male[0]||vs.filter(function(v){return /^en/i.test(v.lang)})[0]||null;u.pitch=.72;u.rate=.96;speechSynthesis.speak(u)}catch(e){}}
 var vt=document.getElementById("voice-toggle");if(vt)vt.addEventListener("click",function(){voiceOn=!voiceOn;vt.textContent=voiceOn?"🔊":"🔇";vt.setAttribute("aria-pressed",voiceOn?"true":"false");if(!voiceOn&&"speechSynthesis" in window)speechSynthesis.cancel()});
 function addMsg(role,text){var d=document.createElement("div");d.className="msg "+role;
-d.textContent=text;if(role==="bot"){var b=document.createElement("button");b.type="button";b.className="sunein";b.textContent="🔊 Listen";b.addEventListener("click",function(){var was=voiceOn;voiceOn=true;speak(text);voiceOn=was});d.appendChild(b);speak(text)}body.appendChild(d);body.scrollTop=body.scrollHeight;return d}
+d.textContent=text;if(role==="bot"){speak(text)}body.appendChild(d);body.scrollTop=body.scrollHeight;return d}
 function send(q){q=q.trim();if(!q)return;addMsg("user",q);
 var t=document.createElement("div");t.className="typing";t.setAttribute("aria-label","Assistant is typing");
 t.innerHTML="<i></i><i></i><i></i>";body.appendChild(t);body.scrollTop=body.scrollHeight;
