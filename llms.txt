@@ -1,0 +1,32 @@
+# Engr Muhammad Roman — AI Engineer & Flutter Developer
+
+> Engr Muhammad Roman is an AI Engineer & Flutter Developer in Peshawar, Pakistan. He builds agentic AI systems, RAG chatbots, voice agents and Flutter apps — including Halal Guard, published on Google Play. Hire him for AI chatbot, Flutter app, web app or computer-vision development, remote worldwide.
+
+## About
+- AI Engineer & Flutter Developer based in Peshawar, Khyber Pakhtunkhwa, Pakistan; remote worldwide, on-site in Peshawar, open to Gulf relocation with employer-sponsored work visa.
+- MS Computer Science in progress at City University of Science and Information Technology, Peshawar; BS Computer Software Engineering (2022-2026) from the same university.
+- MS research: security-aware, context-budget router for AI coding agents.
+- Experience: Freelance AI & Flutter Developer (April 2026 - Present); Software Developer at CodeCelix (January 2026 - April 2026).
+
+## Services
+- AI Chatbot & RAG Systems: document Q&A, website/app chat grounded in real data.
+- Agentic AI & Automation: LangGraph multi-agent workflows, MCP tool integrations.
+- Flutter Mobile App Development: Android & iOS, Firebase, Google Play publishing.
+- Web App Development: React, Next.js, TypeScript dashboards and REST APIs.
+- Computer Vision Features: YOLOv8/OpenCV detection and classification.
+- Backend, APIs & Spec-Driven Delivery: FastAPI/PostgreSQL, SRS-first verified delivery.
+- Scope, price and delivery time are confirmed before any work starts.
+
+## Key Projects
+- Halal Guard: Flutter + YOLOv8 halal product verification app, published on Google Play: https://play.google.com/store/apps/details?id=com.halalguard.app
+- Docs Builder, GitHub Repo Finder, YouTube Transcript Emotions, Data Prediction Agent, LinkedIn MCP Integration, World News Channel, Task Manager, Taar Clone.
+
+## Contact & Verified Profiles
+- WhatsApp: https://wa.me/923370333600 (+92 337 0333600)
+- Email: romankhan7475@gmail.com
+- GitHub: https://github.com/Romankhanfx01
+- LinkedIn: https://www.linkedin.com/in/muhammad-roman-dev
+- ORCID: https://orcid.org/0009-0006-5019-6840
+- Facebook: https://www.facebook.com/EngrMuhammadRoman1
+- Live portfolio: https://romankhanfx01.github.io/muhammad-roman-ai-portfolio/
+- Portfolio repository: https://github.com/Romankhanfx01/muhammad-roman-ai-portfolio
