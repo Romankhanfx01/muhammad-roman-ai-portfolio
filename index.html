@@ -950,13 +950,6 @@ btn.onclick=async()=>{
      if(openScore>0.42){window.scrollBy({top:-900,behavior:'smooth'});hint.textContent='🖐️ Hand OPEN — Scrolling UP';cool=nowF}
      else if(openScore<0.28){window.scrollBy({top:900,behavior:'smooth'});hint.textContent='✊ Hand CLOSE — Scrolling DOWN';cool=nowF}
    }
-   const now=Date.now();
-   if(lastY!==null&&now-cool>90){
-     const d=y-lastY;
-     if(d<-0.025){window.scrollBy({top:-900,behavior:'smooth'});hint.textContent='⬆️ Scrolling UP';cool=now}
-     else if(d>0.025){window.scrollBy({top:900,behavior:'smooth'});hint.textContent='⬇️ Scrolling DOWN';cool=now}
-   }
-   lastY=y;
   });
   camera=new Camera(vid,{onFrame:async()=>{await hands.send({image:vid})},width:640,height:480,facingMode:'user'});
   await camera.start();
