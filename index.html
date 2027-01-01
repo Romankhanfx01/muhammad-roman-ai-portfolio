@@ -638,6 +638,11 @@ input,textarea,select{font-size:16px}
  .stats{grid-template-columns:1fr 1fr!important}
 }
 @media(max-width:380px){.logo span{display:none}.hire-anim{padding:.85rem 1.5rem;font-size:1rem}}
+
+.chat-panel{bottom:5.75rem!important;height:min(640px,calc(100dvh - 7rem))!important;max-height:calc(100dvh - 7rem)!important}
+.chat-body{scrollbar-width:none;-ms-overflow-style:none}
+.chat-body::-webkit-scrollbar{display:none;width:0;height:0}
+@media(max-width:767px){.chat-panel{bottom:5rem!important;height:min(640px,calc(100dvh - 6rem))!important;max-height:calc(100dvh - 6rem)!important}}
 </style>
 <link rel="icon" type="image/jpeg" href="muhammad-roman.jpg">
 <link rel="apple-touch-icon" href="muhammad-roman.jpg">
@@ -816,16 +821,16 @@ input,textarea,select{font-size:16px}
 </div></footer>
 <section class="chat-panel glass" id="chat-panel" aria-label="Roman Assistant chatbot">
 <header class="chat-head">
-<span class="avatar chat-photo"><img src="muhammad-roman.jpg" alt="Muhammad Roman"><i class="online-dot"></i></span>
+<span class="avatar chat-photo"><img src="muhammad-roman.jpg" alt="Muhammad Roman"></span>
 <div class="grow"><div class="t">Roman Assistant</div>
-<div class="s"><span class="dot"></span> Online — ask about Muhammad's work</div></div>
+<div class="s">Ask about Muhammad's work</div></div>
 <button type="button" class="icon-btn" id="chat-close" aria-label="Close chatbot"><svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#lucide-x"/></svg></button>
 </header>
 <div class="chat-body" id="chat-body">
 <div class="msg bot">Hello! I am Roman Assistant. Ask me anything about Muhammad Roman's projects, skills, or hiring — in English.</div>
 <div class="quick" id="chat-quick"><button type="button" data-q="Who is Muhammad Roman?">Who is Muhammad Roman?</button><button type="button" data-q="Show his projects">Show his projects</button><button type="button" data-q="How can I hire him?">How can I hire him?</button><button type="button" data-q="What is Halal Guard?">What is Halal Guard?</button></div>
 </div>
-<div class="chat-note">Powered by Kilo Gateway free AI models.</div>
+
 <form class="chat-form" id="chat-form">
 <label class="sr-only" for="chat-input">Message Roman Assistant</label>
 <input id="chat-input" maxlength="2000" placeholder="Ask about Muhammad's work…" autocomplete="off">
@@ -906,7 +911,7 @@ var sys="You are Roman Assistant, the portfolio assistant for Engr Muhammad Roma
 fetch("https://ai-gateway.kilo.ai/api/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"kilo-auto/free",messages:[{role:"system",content:sys},{role:"user",content:q}],max_tokens:500})}).then(function(r){return r.json()}).then(function(j){t.remove();var txt=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;addMsg("bot",txt?txt.trim():answer(q))}).catch(function(){t.remove();addMsg("bot",answer(q))})}
 function setOpen(v){open=v;panel.classList.toggle("open",v);
 fab.setAttribute("aria-label",v?"Close Roman Assistant":"Ask Roman Assistant");
-if(v){if(!greeted){greeted=true;speak("Hello! I am Roman Assistant. Ask me anything about Muhammad Roman's projects, skills, or hiring.")}setTimeout(function(){input.focus()},80)}}
+if(v){body.scrollTop=0;if(!greeted){greeted=true;speak("Hello! I am Roman Assistant. Ask me anything about Muhammad Roman's projects, skills, or hiring.")}setTimeout(function(){input.focus()},80)}}
 fab.addEventListener("click",function(){setOpen(!open)});
 document.getElementById("chat-close").addEventListener("click",function(){setOpen(false)});
 document.getElementById("chat-form").addEventListener("submit",function(e){
