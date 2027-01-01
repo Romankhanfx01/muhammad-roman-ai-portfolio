@@ -941,7 +941,13 @@ btn.onclick=async()=>{
   hands.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:.6,minTrackingConfidence:.6});
   hands.onResults(r=>{
    if(!on||!r.multiHandLandmarks||!r.multiHandLandmarks.length){lastY=null;return}
-   const y=r.multiHandLandmarks[0][9].y; // middle finger base
+   const lm=r.multiHandLandmarks[0];const y=lm[9].y;
+   // Hand flip: fingers up = scroll up, fingers down = scroll down
+   const flip=lm[12].y-lm[0].y;const nowF=Date.now();
+   if(nowF-cool>600){
+     if(flip<-0.18){window.scrollBy({top:-900,behavior:'smooth'});hint.textContent='✋⬆️ Hand UP — Scrolling UP';cool=nowF}
+     else if(flip>0.18){window.scrollBy({top:900,behavior:'smooth'});hint.textContent='✋⬇️ Hand DOWN — Scrolling DOWN';cool=nowF}
+   }
    const now=Date.now();
    if(lastY!==null&&now-cool>90){
      const d=y-lastY;
