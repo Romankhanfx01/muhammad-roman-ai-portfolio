@@ -902,7 +902,7 @@ for(var i=0;i<ANSWERS.length;i++){var a=ANSWERS[i];
 for(var j=0;j<a.keys.length;j++){if(s.indexOf(a.keys[j])>-1)return a.text}}
 return "That detail is not on the portfolio. Please ask Muhammad directly — WhatsApp +92 337 0333600 or email romankhan7475@gmail.com; he replies fast. Ask me about projects, skills, education, or hiring and I will answer here."}
 var voiceOn=true,greeted=false;
-function speak(text){if(!voiceOn||!("speechSynthesis" in window))return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);var vs=speechSynthesis.getVoices();var male=vs.filter(function(v){return /male|david|daniel|adam|george|ryan|christopher/i.test(v.name)});u.voice=male[0]||vs.filter(function(v){return /^en/i.test(v.lang)})[0]||null;u.pitch=.72;u.rate=.96;speechSynthesis.speak(u)}catch(e){}}
+function speak(text){if(!voiceOn||!("speechSynthesis" in window))return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);var vs=speechSynthesis.getVoices();var male=vs.filter(function(v){return /male|david|daniel|adam|george|ryan|christopher/i.test(v.name)});u.voice=male[0]||vs.filter(function(v){return /^en/i.test(v.lang)})[0]||null;u.pitch=.85;u.rate=.88;speechSynthesis.speak(u)}catch(e){}}
 var vt=document.getElementById("voice-toggle");if(vt)vt.addEventListener("click",function(){voiceOn=!voiceOn;vt.textContent=voiceOn?"🔊":"🔇";vt.setAttribute("aria-pressed",voiceOn?"true":"false");if(!voiceOn&&"speechSynthesis" in window)speechSynthesis.cancel()});
 function addMsg(role,text){var d=document.createElement("div");d.className="msg "+role;
 d.textContent=text;if(role==="bot"){speak(text)}body.appendChild(d);body.scrollTop=body.scrollHeight;return d}
