@@ -923,5 +923,39 @@ document.querySelectorAll("#chat-quick button").forEach(function(b){
 b.addEventListener("click",function(){send(b.getAttribute("data-q"))})})})();
 </script>
 <script>(function(){var b=document.querySelector('.burger'),n=document.getElementById('section-tabs');if(!b||!n)return;b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close section menu':'Open section menu')});n.addEventListener('click',function(e){if(e.target.closest('a')){n.classList.remove('open');b.setAttribute('aria-expanded','false')}})})();</script>
+
+<!-- Gesture Control: hand up/down scroll -->
+<button id="gestureBtn" style="position:fixed;left:16px;bottom:16px;z-index:9999;padding:12px 18px;border:0;border-radius:999px;background:linear-gradient(90deg,#0891b2,#7c3aed);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.4)">✋ Gesture Scroll</button>
+<video id="gestureVideo" playsinline style="position:fixed;left:16px;bottom:70px;width:150px;border-radius:16px;z-index:9999;display:none;border:2px solid #22d3ee"></video>
+<div id="gestureHint" style="position:fixed;left:16px;bottom:190px;z-index:9999;background:rgba(5,7,13,.9);color:#fff;padding:8px 12px;border-radius:12px;display:none;font-size:13px">✋ Move hand UP / DOWN to scroll</div>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+<script>
+(function(){
+let on=false,camera=null,lastY=null,cool=0;
+const btn=document.getElementById('gestureBtn'),vid=document.getElementById('gestureVideo'),hint=document.getElementById('gestureHint');
+btn.onclick=async()=>{
+ if(on){on=false;btn.textContent='✋ Gesture Scroll';vid.style.display='none';hint.style.display='none';if(camera)camera.stop();if(vid.srcObject)vid.srcObject.getTracks().forEach(t=>t.stop());return}
+ try{
+  const hands=new Hands({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/hands/'+f});
+  hands.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:.6,minTrackingConfidence:.6});
+  hands.onResults(r=>{
+   if(!on||!r.multiHandLandmarks||!r.multiHandLandmarks.length){lastY=null;return}
+   const y=r.multiHandLandmarks[0][9].y; // middle finger base
+   const now=Date.now();
+   if(lastY!==null&&now-cool>250){
+     const d=y-lastY;
+     if(d<-0.06){window.scrollBy({top:-450,behavior:'smooth'});hint.textContent='⬆️ Scrolling UP';cool=now}
+     else if(d>0.06){window.scrollBy({top:450,behavior:'smooth'});hint.textContent='⬇️ Scrolling DOWN';cool=now}
+   }
+   lastY=y;
+  });
+  camera=new Camera(vid,{onFrame:async()=>{await hands.send({image:vid})},width:320,height:240});
+  await camera.start();
+  on=true;btn.textContent='⏹ Stop Gesture';vid.style.display='block';hint.style.display='block';
+ }catch(e){alert('Camera permission needed for gesture scroll.')}
+};
+})();
+</script>
 </body>
 </html>
