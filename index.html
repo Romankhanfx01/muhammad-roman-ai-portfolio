@@ -648,7 +648,7 @@ input,textarea,select{font-size:16px}
 </style>
 <link rel="icon" type="image/jpeg" href="muhammad-roman.jpg">
 <link rel="apple-touch-icon" href="muhammad-roman.jpg">
-</head>
+<link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
 <body>
     <noscript>
       <main>
@@ -955,6 +955,15 @@ btn.onclick=async()=>{
   on=true;btn.textContent='⏹ Stop Gesture';vid.style.display='block';hint.style.display='block';
  }catch(e){alert('Camera permission needed for gesture scroll.')}
 };
+})();
+</script>
+
+<script>
+// Fullscreen on first tap/click (browsers block auto-fullscreen without user action)
+(function(){
+ function fs(){const el=document.documentElement;const r=el.requestFullscreen||el.webkitRequestFullscreen;if(r&&!document.fullscreenElement){try{r.call(el)}catch(e){}}}
+ ['click','pointerdown','touchstart','keydown','mousedown'].forEach(e=>document.addEventListener(e,fs,{once:true}));
+ document.addEventListener('touchend',fs,{once:true});
 })();
 </script>
 </body>
