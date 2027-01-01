@@ -619,6 +619,25 @@ footer{border-top:1px solid var(--border);padding:2rem 0 7rem;color:var(--dim);f
 .msg.bot{position:relative}
 .msg .sunein{display:block;margin-top:.45rem;border:1px solid var(--border);background:rgba(255,255,255,.07);color:#fff;border-radius:999px;padding:.25rem .7rem;font-size:.78rem;cursor:pointer}
 .voice-toggle{font-size:1rem}
+
+/* Global mobile responsiveness */
+html,body{overflow-x:hidden;max-width:100%}
+img,svg,video{max-width:100%}
+input,textarea,select{font-size:16px}
+@media(max-width:767px){
+ .shell{padding-inline:1rem}
+ h1{font-size:clamp(2rem,11vw,3rem)!important;line-height:1.08}
+ h2{font-size:clamp(1.5rem,7vw,2rem)!important}
+ .grid{grid-template-columns:1fr!important}
+ .hero-grid{grid-template-columns:1fr!important}
+ .card{padding:1rem}
+ .chat-panel{left:.75rem!important;right:.75rem!important;width:auto!important;max-width:none!important;bottom:.75rem!important;max-height:82dvh}
+ .chat-fab{right:.75rem!important;bottom:.75rem!important}
+ .chat-fab button{padding:.6rem .9rem;font-size:.9rem}
+ .logo span{font-size:.95rem}
+ .stats{grid-template-columns:1fr 1fr!important}
+}
+@media(max-width:380px){.logo span{display:none}.hire-anim{padding:.85rem 1.5rem;font-size:1rem}}
 </style>
 <link rel="icon" type="image/jpeg" href="muhammad-roman.jpg">
 <link rel="apple-touch-icon" href="muhammad-roman.jpg">
@@ -800,7 +819,7 @@ footer{border-top:1px solid var(--border);padding:2rem 0 7rem;color:var(--dim);f
 <span class="avatar chat-photo"><img src="muhammad-roman.jpg" alt="Muhammad Roman"><i class="online-dot"></i></span>
 <div class="grow"><div class="t">Roman Assistant</div>
 <div class="s"><span class="dot"></span> Online — instant answers about Muhammad's work</div></div>
-<button type="button" class="icon-btn voice-toggle" id="voice-toggle" aria-label="Voice on/off" aria-pressed="true" title="Adam voice on/off">🔊</button><button type="button" class="icon-btn" id="chat-close" aria-label="Close chatbot"><svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#lucide-x"/></svg></button>
+<button type="button" class="icon-btn" id="chat-close" aria-label="Close chatbot"><svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#lucide-x"/></svg></button>
 </header>
 <div class="chat-body" id="chat-body">
 <div class="msg bot">Hello! I am Roman Assistant. Ask me anything about Muhammad Roman's projects, skills, or hiring — in English.</div>
