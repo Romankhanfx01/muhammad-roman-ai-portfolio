@@ -4,6 +4,19 @@ Premium portfolio of **Engr Muhammad Roman**, AI Engineer & Flutter Developer fr
 
 > Next-Gen Agentic AI Excellence — I build Agentic AI Systems, Flutter Mobile Apps, RAG & Voice Agents, and Secure AI Research.
 
+## What's inside
+
+`index.html` is a self-contained, responsive (phone / tablet / web) static build that matches the live Muse Space portfolio section for section:
+
+- **Home** — hero with portrait, typing roles, stats and original colorful brand-icon connect tiles
+- **Original tech icon marquee** — 30 official brand logos (Python, Flutter, Dart, LangChain, Gemini, FastAPI, PostgreSQL, Firebase, Docker, GitHub, Android, Google Play, OpenCV, PyTorch, TypeScript, React, and more) in their official colors on app-style tiles
+- **About** — focus areas, capabilities, availability and 6 expertise cards with brand icons
+- **Experience** — freelance practice, CodeCelix and MS research timeline
+- **Projects** — Halal Guard featured (Google Play published) plus 9 more projects with filters and repo links, and the research-focus card
+- **Education** — degrees, Core Technologies, Skill Levels, Tech Orbit, Verified Profiles and How I Work
+- **Contact** — WhatsApp / Gmail / location cards, FAQ, and a working contact form (opens email compose or WhatsApp with your message prefilled)
+- **Roman Assistant** — chat panel with instant answers about Muhammad's work in English and Roman Urdu (the live Muse AI version runs in the Muse Space)
+
 ## About
 
 - **Freelance AI & Flutter Developer** (April 2026 – Present, remote worldwide)
@@ -45,7 +58,7 @@ Flutter app that detects non-halal ingredients using YOLOv8 computer vision and 
 
 ## This Repository
 
-`index.html` is a self-contained, responsive static build of the portfolio (GitHub Pages ready — enable Pages from the `main` branch in repository Settings). The live interactive version includes the Roman Assistant AI chatbot and contact inbox.
+GitHub Pages ready — enable Pages from the `main` branch in repository Settings to get a live link. No build step and no external assets except Google Fonts; the portrait and every icon are embedded in `index.html`.
 
 ## Contact
 
